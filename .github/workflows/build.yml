@@ -19,7 +19,7 @@ jobs:
     runs-on: macos-26
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         clean: true
 
@@ -27,13 +27,13 @@ jobs:
       run: ./bin/install-then-build.sh
 
     - name: Upload aarch64 artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: mercury-rotd-${{ env.MERCURY_ROTD }}-aarch64-apple-darwin
         path: output/mercury-rotd-${{ env.MERCURY_ROTD }}-aarch64-apple-darwin.tar.gz
 
     - name: Upload x86_64 artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: mercury-rotd-${{ env.MERCURY_ROTD }}-x86_64-apple-darwin
         path: output/mercury-rotd-${{ env.MERCURY_ROTD }}-x86_64-apple-darwin.tar.gz
